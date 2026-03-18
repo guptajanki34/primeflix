@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primeflix Final Pro</title>
+
+<style>
+body {margin:0;background:#0b0b0b;color:white;font-family:Arial;}
+.header {display:flex;justify-content:space-between;padding:15px 30px;background:black;position:sticky;top:0;z-index:10;}
+.logo {color:red;font-size:30px;font-weight:bold;}
+.nav a {margin:0 10px;color:white;text-decoration:none;cursor:pointer;}
+.btn {background:red;padding:8px 15px;border:none;color:white;cursor:pointer;border-radius:5px;}
+
+.banner {padding:140px 30px;background:url('https://via.placeholder.com/1400x500') no-repeat center/cover;}
+.banner h1 {font-size:50px;}
+
+.search {margin:20px;text-align:center;}
+.search input {padding:10px;width:300px;border-radius:5px;border:none;}
+
+.movies {padding:20px;}
+.row {display:flex;flex-wrap:wrap;}
+.card {margin:10px;transition:0.3s;position:relative;}
+.card:hover {transform:scale(1.1);}
+.card img {width:180px;border-radius:10px;cursor:pointer;}
+
+.watchlist-btn {
+  position:absolute;bottom:10px;left:10px;
+  background:black;padding:5px;border-radius:5px;font-size:12px;
+}
+
+.player {
+  display:none;
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:black;
+  justify-content:center;align-items:center;
+  flex-direction:column;
+}
+
+.player iframe {
+  width:80%;height:60%;
+}
+
+.modal {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;}
+.modal-content {background:#222;padding:20px;border-radius:10px;text-align:center;}
+
+.footer {text-align:center;padding:20px;background:black;margin-top:30px;}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo">PRIMEFLIX</div>
+  <div class="nav">
+    <a onclick="showHome()">Home</a>
+    <a onclick="showWatchlist()">My List</a>
+  </div>
+  <button class="btn" onclick="openLogin()">Login</button>
+</div>
+
+<div class="banner">
+  <h1>Unlimited Entertainment</h1>
+  <button class="btn" onclick="openSubscribe()">Subscribe ₹50</button>
+</div>
+
+<div class="search">
+  <input type="text" placeholder="Search..." onkeyup="searchMovies(this.value)">
+</div>
+
+<div class="movies" id="homeSection">
+  <h2>Movies</h2>
+  <div class="row" id="movieRow"></div>
+</div>
+
+<div class="player" id="player">
+  <button class="btn" onclick="closePlayer()">Close</button>
+  <iframe id="videoFrame" src=""></iframe>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <input placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button class="btn">Login</button>
+  </div>
+</div>
+
+<!-- Subscribe Modal -->
+<div class="modal" id="subModal">
+  <div class="modal-content">
+    <h2>Subscribe</h2>
+    <p>₹50/month</p>
+    <button class="btn">Pay (Demo)</button>
+  </div>
+</div>
+
+<div class="footer">© 2026 Primeflix Final Pro</div>
+
+<script>
+let movies = [
+  {title:'Movie 1', img:'https://via.placeholder.com/180x250', video:'https://www.youtube.com/embed/ysz5S6PUM-U'},
+  {title:'Movie 2', img:'https://via.placeholder.com/180x250', video:'https://www.youtube.com/embed/dQw4w9WgXcQ'},
+  {title:'Movie 3', img:'https://via.placeholder.com/180x250', video:'https://www.youtube.com/embed/tgbNymZ7vqY'}
+];
+
+let watchlist = [];
+
+function loadMovies(list) {
+  let container = document.getElementById('movieRow');
+  container.innerHTML = '';
+  list.forEach(m => {
+    container.innerHTML += `
+      <div class="card">
+        <img src="${m.img}" onclick="playMovie('${m.video}')">
+        <div class="watchlist-btn" onclick="addToList('${m.title}')">+ My List</div>
+      </div>`;
+  });
+}
+
+function playMovie(video) {
+  document.getElementById('player').style.display = 'flex';
+  document.getElementById('videoFrame').src = video;
+}
+
+function closePlayer() {
+  document.getElementById('player').style.display = 'none';
+  document.getElementById('videoFrame').src = '';
+}
+
+function searchMovies(q) {
+  let filtered = movies.filter(m => m.title.toLowerCase().includes(q.toLowerCase()));
+  loadMovies(filtered);
+}
+
+function addToList(movie) {
+  if(!watchlist.includes(movie)) watchlist.push(movie);
+  alert(movie + ' added');
+}
+
+function showWatchlist() {
+  alert('My List: ' + watchlist.join(', '));
+}
+
+function showHome() {
+  loadMovies(movies);
+}
+
+function openLogin() {
+  document.getElementById('loginModal').style.display = 'flex';
+}
+
+function openSubscribe() {
+  document.getElementById('subModal').style.display = 'flex';
+}
+
+window.onclick = function(e) {
+  if(e.target.classList.contains('modal')) e.target.style.display = 'none';
+}
+
+loadMovies(movies);
+</script>
+
+</body>
+</html>
